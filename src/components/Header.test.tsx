@@ -8,9 +8,9 @@ describe('Header', () => {
     expect(screen.getByText('Independent School')).toBeInTheDocument()
   })
 
-  it('renders department title', () => {
+  it('renders department title as heading', () => {
     render(<Header />)
-    expect(screen.getByText('IT Department – Career Pathways')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /Career Pathways/i })).toBeInTheDocument()
   })
 
   it('has indigo background', () => {

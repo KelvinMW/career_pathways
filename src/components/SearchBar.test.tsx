@@ -9,11 +9,12 @@ describe('SearchBar', () => {
     expect(screen.getByPlaceholderText(/doctor/i)).toBeInTheDocument()
   })
 
-  it('calls onChange when user types', async () => {
+  it('calls onChange with typed value', async () => {
     const onChange = vi.fn()
     render(<SearchBar value="" onChange={onChange} />)
     await userEvent.type(screen.getByRole('textbox'), 'eng')
-    expect(onChange).toHaveBeenCalled()
+    expect(onChange).toHaveBeenCalledTimes(3)
+    expect(onChange).toHaveBeenNthCalledWith(1, 'e')
   })
 
   it('displays current value', () => {
