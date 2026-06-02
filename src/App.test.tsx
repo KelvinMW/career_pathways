@@ -51,4 +51,26 @@ describe('App', () => {
       expect(screen.getByText(/No career found for/i)).toBeInTheDocument()
     })
   })
+
+  it('closes dropdown on Escape key', async () => {
+    render(<App />)
+    await userEvent.type(screen.getByRole('textbox'), 'software')
+    await waitFor(() => screen.getByText('Software Engineer'))
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => {
+      expect(screen.queryByText('Software Engineer')).not.toBeInTheDocument()
+    })
+  })
+
+  it('navigates back from career card on Escape key', async () => {
+    render(<App />)
+    await userEvent.type(screen.getByRole('textbox'), 'software')
+    await waitFor(() => screen.getByText('Software Engineer'))
+    await userEvent.click(screen.getByText('Software Engineer'))
+    await waitFor(() => screen.getByText('Back to search'))
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText(/doctor/i)).toBeInTheDocument()
+    })
+  })
 })

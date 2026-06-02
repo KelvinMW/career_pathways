@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import Fuse from 'fuse.js'
 import { careers, type Career } from './data/careers'
 import { Header } from './components/Header'
@@ -23,14 +23,21 @@ export default function App() {
   const [selectedCareer, setSelectedCareer] = useState<Career | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
+  const selectedCareerRef = useRef<Career | null>(null)
+
   useEffect(() => {
-    if (query.length < 2) {
+    if (query.length < 3) {
       setResults([])
       return
     }
     const found = fuse.search(query).slice(0, 6).map((r) => r.item)
     setResults(found)
   }, [query])
+
+  const handleBack = useCallback(() => {
+    setSelectedCareer(null)
+    selectedCareerRef.current = null
+  }, [])
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -39,7 +46,9 @@ export default function App() {
       }
     }
     function handleEscape(e: KeyboardEvent) {
-      if (e.key === 'Escape') setResults([])
+      if (e.key !== 'Escape') return
+      if (selectedCareerRef.current) handleBack()
+      else setResults([])
     }
     document.addEventListener('mousedown', handleClickOutside)
     document.addEventListener('keydown', handleEscape)
@@ -47,16 +56,13 @@ export default function App() {
       document.removeEventListener('mousedown', handleClickOutside)
       document.removeEventListener('keydown', handleEscape)
     }
-  }, [])
+  }, [handleBack])
 
   function handleSelect(career: Career) {
     setSelectedCareer(career)
+    selectedCareerRef.current = career
     setQuery('')
     setResults([])
-  }
-
-  function handleBack() {
-    setSelectedCareer(null)
   }
 
   return (
