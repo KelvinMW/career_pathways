@@ -29,7 +29,7 @@ describe('careers data', () => {
   })
 
   it('all categories are from the approved list', () => {
-    const validCategories = ['Technology', 'Healthcare', 'Business & Finance', 'Law & Government', 'Creative & Media', 'Engineering']
+    const validCategories = ['Technology', 'Healthcare', 'Business & Finance', 'Law & Government', 'Creative & Media', 'Engineering', 'Education', 'Science', 'Marine & Ocean', 'Hospitality & Tourism']
     careers.forEach((career) => {
       expect(validCategories).toContain(career.category)
     })

@@ -1,9 +1,12 @@
+import { useRef } from 'react'
 import type { Career } from '../data/careers'
 import { BackButton } from './BackButton'
 import { SubjectBadge } from './SubjectBadge'
 import { SkillsList } from './SkillsList'
 import { PathwayTimeline } from './PathwayTimeline'
 import { OtherSubjects } from './OtherSubjects'
+import { ShareActions } from './ShareActions'
+import { useExportCard } from '../hooks/useExportCard'
 
 interface Props {
   career: Career
@@ -11,11 +14,16 @@ interface Props {
 }
 
 export function CareerCard({ career, onBack }: Props) {
+  const cardRef = useRef<HTMLDivElement>(null)
+  const { generateAndEmail, print, isGenerating } = useExportCard(cardRef, career)
+
   return (
     <div className="animate-fade-in w-full max-w-2xl">
-      <BackButton onBack={onBack} />
+      <div data-no-print>
+        <BackButton onBack={onBack} />
+      </div>
 
-      <div className="mt-4 rounded-2xl bg-white shadow-lg border border-slate-100 overflow-hidden">
+      <div ref={cardRef} className="mt-4 rounded-2xl bg-white shadow-lg border border-slate-100 overflow-hidden">
         {/* Header */}
         <div className="border-b border-slate-100 px-6 py-5">
           <div className="flex items-start justify-between gap-3">
@@ -49,6 +57,8 @@ export function CareerCard({ career, onBack }: Props) {
           <OtherSubjects subjects={career.pathway.otherSubjects} />
         </div>
       </div>
+
+      <ShareActions onEmail={generateAndEmail} onPrint={print} isGenerating={isGenerating} />
     </div>
   )
 }
